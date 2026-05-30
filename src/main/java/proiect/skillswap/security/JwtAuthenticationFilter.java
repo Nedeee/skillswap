@@ -38,7 +38,14 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
         // Extragem token-ul efectiv (sarim peste primele 7 caractere care reprezinta "Bearer ")
         jwt = authHeader.substring(7);
-        userEmail = jwtUtil.extractUsername(jwt);
+        try {
+            userEmail = jwtUtil.extractUsername(jwt);
+        } catch (Exception e) {
+            // Daca token-ul este expirat sau are o semnatura gresita,
+            // ignoram token-ul si lasam request-ul sa mearga mai departe neautentificat
+            filterChain.doFilter(request, response);
+            return;
+        }
 
         // Daca avem email in token si user-ul nu e deja autentificat in context
         if (userEmail != null && SecurityContextHolder.getContext().getAuthentication() == null) {
