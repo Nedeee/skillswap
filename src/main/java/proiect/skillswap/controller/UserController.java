@@ -6,6 +6,8 @@ import org.springframework.web.bind.annotation.*;
 import proiect.skillswap.dto.UserProfileDto;
 import proiect.skillswap.service.UserService;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/api/users")
 @RequiredArgsConstructor
@@ -30,5 +32,23 @@ public class UserController {
     @PostMapping("/me/learn/{skillId}")
     public ResponseEntity<UserProfileDto> addSkillToLearn(@PathVariable Long skillId) {
         return ResponseEntity.ok(userService.addSkillToLearn(skillId));
+    }
+    // Gaseste mentori pentru un skill specific
+    @GetMapping("/mentors/{skillId}")
+    public ResponseEntity<List<UserProfileDto>> getMentorsForSkill(@PathVariable Long skillId) {
+        return ResponseEntity.ok(userService.getMentorsForSkill(skillId));
+    }
+    @GetMapping("/{id}")
+    public ResponseEntity<UserProfileDto> getPublicProfile(@PathVariable Long id) {
+        return ResponseEntity.ok(userService.getPublicProfile(id));
+    }
+    @DeleteMapping("/me/teach/{skillId}")
+    public ResponseEntity<UserProfileDto> removeSkillToTeach(@PathVariable Long skillId) {
+        return ResponseEntity.ok(userService.removeSkillToTeach(skillId));
+    }
+
+    @DeleteMapping("/me/learn/{skillId}")
+    public ResponseEntity<UserProfileDto> removeSkillToLearn(@PathVariable Long skillId) {
+        return ResponseEntity.ok(userService.removeSkillToLearn(skillId));
     }
 }

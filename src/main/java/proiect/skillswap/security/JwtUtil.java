@@ -34,7 +34,6 @@ public class JwtUtil {
         return claimsResolver.apply(claims);
     }
 
-    // Metoda adaptata pentru versiunea JJWT 0.11.5
     private Claims extractAllClaims(String token) {
         return Jwts.parserBuilder()
                 .setSigningKey(getSigningKey())

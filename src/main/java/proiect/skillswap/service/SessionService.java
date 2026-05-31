@@ -112,6 +112,7 @@ public class SessionService {
                 .type(session.getType().name())
                 .locationOrLink(session.getLocationOrLink())
                 .status(session.getStatus().name())
+                .mentorId(session.getMentor().getId())
                 .build();
     }
 }

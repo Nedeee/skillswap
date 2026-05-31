@@ -26,7 +26,7 @@ public class CustomUserDetailsService implements UserDetailsService {
         return new org.springframework.security.core.userdetails.User(
                 user.getEmail(),
                 user.getPassword(),
-                new ArrayList<>() // Aici s-ar pune rolurile (ADMIN, USER), dar noi nu le folosim inca
+                new ArrayList<>()
         );
     }
 }

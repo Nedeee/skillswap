@@ -9,6 +9,8 @@ import java.util.Set;
 @Table(name = "users")
 @Data @NoArgsConstructor @AllArgsConstructor @Builder
 public class User {
+    @Column(nullable = false)
+    private boolean profilePublic = true; // Implicit public
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -21,7 +23,11 @@ public class User {
     private String email;
 
     @Column(nullable = false)
-    private String password; // Aici va fi stocată parola hash-uită (Pasul 2)
+    private String password; // Aici va fi stocată parola hash-uită
+
+    @Builder.Default
+    @Column(nullable = false)
+    private String location = "Nespecificat";
 
     @Builder.Default
     @Column(nullable = false)

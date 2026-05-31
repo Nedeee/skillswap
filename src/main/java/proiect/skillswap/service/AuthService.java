@@ -38,7 +38,8 @@ public class AuthService {
                 .username(request.getUsername())
                 .email(request.getEmail())
                 .password(passwordEncoder.encode(request.getPassword()))
-                .skillCoins(3) // Un cont nou primeste 3 monede gratuit
+                .location(request.getLocation() != null ? request.getLocation() : "Nespecificat")
+                .skillCoins(3)
                 .build();
 
         userRepository.save(user);

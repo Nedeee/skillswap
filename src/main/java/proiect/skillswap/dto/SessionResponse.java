@@ -19,4 +19,5 @@ public class SessionResponse {
     private String type;
     private String locationOrLink;
     private String status;
+    private Long mentorId;
 }
